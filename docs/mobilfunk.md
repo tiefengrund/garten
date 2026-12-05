@@ -52,11 +52,85 @@ Berechnungsgrundlage: d = 4.277,39 m, c = 299.792.458 m/s, λ = c/f.
 | 2600 | 113,37 | 11,10 | 6,66 |
 | 3500 | 115,95 | 9,57 | 5,74 |
 
-Die Werte sind theoretische Freiraumwerte, keine Messwerte. Die Frequenzen sind Kandidaten, keine bestätigten Bänder des Standorts.
+Die Werte sind theoretische Freiraumwerte, keine Messwerte. Die Tabelle verwendet nominelle Vergleichsfrequenzen; die später erfassten konkreten NR-Frequenzen stehen im Kapitel Standortaufklärung.
 
 ## Gelände und Antennenhöhe
 
 Das Profil zeigt eine Senke bei etwa 1,9 km und einen Geländeanstieg bei 2,2–2,6 km. Insbesondere dort ist die Vegetationshöhe zu berücksichtigen. Als erste Modellannahme dienen 40 m Antennenhöhe am Mast und 5 m an der Hacienda; beide sind unvermessen. Bei angenommenen Geländehöhen von 369 und 339 m ergibt sich eine Sichtlinie zwischen 409 und 344 m. Eine belastbare Fresnelprüfung benötigt ein georeferenziertes Höhenprofil, tatsächliche Antennenhöhen, Vegetation und gegebenenfalls Erdkrümmung/Refraktion. Bei effektivem Erdradius 4/3 des realen Erdradius beträgt die Erdkrümmungsüberhöhung in Streckenmitte etwa 0,27 m.
+
+## Funktechnische Standortaufklärung (CellMapper)
+
+Stand der Auswertung: 05.12.2026. Grundlage sind vier bereitgestellte CellMapper-Screenshots; keine unabhängige Betreiberbestätigung oder eigene Funkmessung.
+
+| Parameter | Wert |
+|---|---|
+| Betreiber (MCC/MNC 262/01) | Deutsche Telekom |
+| Region | 32200 |
+| gNB ID | 83008972 |
+| Typ | Macro / NR |
+| System Subtype | SA (alle sechs erfassten Zellen) |
+| Bänder | n1, n28 |
+| First Seen | 20.07.2023 |
+| Last Seen | 08.09.2026 |
+| Last Generated | 08.09.2026, 17:22 |
+| Standort | Cottaer Spitzberg, Dohma, Sachsen |
+
+### Frequenzen und Funkstreckenberechnung
+
+Frequenzangaben laut CellMapper; FSPL und Fresnelradius neu berechnet für 4.277,39 m. Die Kanalbandbreiten sind unbekannt.
+
+| Band | Duplex | NR-ARFCN | UL (MHz) | DL (MHz) | Duplexabstand (MHz) |
+|---|---|---:|---:|---:|---:|
+| n1 | FDD | 431070 | 1965,35 | 2155,35 | 190 |
+| n28 | FDD | 154570 | 717,85 | 772,85 | 55 |
+
+| Band / Richtung | FSPL (dB) | Fresnelradius Mitte (m) | 60 % (m) |
+|---|---:|---:|---:|
+| n1 UL | 110.94 | 12.77 | 7.66 |
+| n1 DL | 111.74 | 12.20 | 7.32 |
+| n28 UL | 102.19 | 21.13 | 12.68 |
+| n28 DL | 102.83 | 20.37 | 12.22 |
+
+Der Freiraumdämpfungsvorteil von n28 gegenüber n1 beträgt im Downlink rund 8,9 dB. Daraus allein folgt keine Empfangsleistungs- oder Durchsatzprognose.
+
+### Funkzellendaten
+
+| Cell | Cell Identifier | PCI | Band | Richtung | Max. RSRP (dBm) | Max. SS RSRQ (dB) | Max. SS SNR (dB) | First Seen | Last Seen |
+|---:|---:|---:|---|---|---:|---:|---:|---|---|
+| 0 | 21250296832 | 940 | n1 | NE 35° | -93 | -11 | 21 | 20.07.2023 | 08.09.2026 |
+| 1 | 21250296833 | 941 | n1 | NW 311° | -82 | -11 | 20 | 04.08.2023 | 08.08.2025 |
+| 2 | 21250296834 | 939 | n1 | S 186° | -98 | -7 | 12 | 04.08.2023 | 08.08.2025 |
+| 3 | 21250296835 | 699 | n28 | NE 50° | -100 | -11 | 25 | 16.03.2024 | 08.09.2026 |
+| 4 | 21250296836 | 700 | n28 | S 178° | -100 | – | – | 22.03.2026 | 22.03.2026 |
+| 5 | 21250296837 | 701 | n28 | NW 310° | -90 | -10 | 32 | 31.01.2024 | 17.09.2025 |
+
+Fehlende Werte sind nicht im Screenshot angegeben. Maximalwerte stammen aus Nutzermessungen, nicht vom Grundstück, und müssen nicht gleichzeitig gemessen worden sein.
+
+### Sektorbezug zur Hacienda
+
+Azimut Mast → Hacienda: ca. 145,8°; Gegenazimut: ca. 325,8°. Wahrscheinliche Kandidaten: Cell 2 (n1, PCI 939, Winkelabweichung 40,2°) und Cell 4 (n28, PCI 700, Winkelabweichung 32,2°). CellMapper-Richtungen sind Schätzungen, keine verifizierten Antennenazimute. Sektorbreite, Downtilt und tatsächliche Abdeckung bleiben offen.
+
+```mermaid
+flowchart TD
+    M[Telekom gNB 83008972] --> NE[NE: n1 35° / n28 50°]
+    M --> NW[NW: n1 311° / n28 310°]
+    M --> S[S: n1 186° / n28 178°]
+    S -. wahrscheinliche Versorgung .-> H[Hacienda: 145,8° / 4,28 km]
+```
+
+### Konsequenzen für die Inbetriebnahme
+
+GL-X3000 unterstützt n1 und n28. Automatische Bandwahl und getrennte Bandtests durchführen; PCI und Cell-ID kontrollieren (Band-Locking allein erzwingt keine bestimmte Zelle). SA-Verfügbarkeit mit Tarif, SIM und Firmware prüfen. Carrier Aggregation nur bei Unterstützung durch Netz und Modem testen. n78 ist in den vorliegenden Daten nicht belegt; das schließt einen späteren Ausbau nicht aus.
+
+### Originalnachweise
+
+![CellMapper: Basisstation und Cell 0](images/mobilfunk/cellmapper-station-cell0.webp)
+
+![CellMapper: Cell 1 und 2](images/mobilfunk/cellmapper-cell1-2.webp)
+
+![CellMapper: Cell 3 und 4](images/mobilfunk/cellmapper-cell3-4.webp)
+
+![CellMapper: Cell 5](images/mobilfunk/cellmapper-cell5.webp)
 
 ## Hardware und Betrieb
 
@@ -80,7 +154,8 @@ Richtwerte sind keine Abnahmekriterien und hängen von Funkstandard und Band ab.
 
 ## Offene Punkte und Linkbudget
 
-- [ ] Telekom als Betreiber am Standort bestätigen (EMF-Datenbank, CellMapper und Modem-Messungen).
+- [x] Telekom anhand CellMapper (262/01) identifiziert; n1 und n28 erfasst.
+- [ ] Betreiber und aktuelle Funkzellen durch Modem-Messungen bzw. weitere Standortdaten bestätigen.
 - [ ] Frequenzbänder, Sektorazimut, Downtilt und Antennenhöhe ermitteln.
 - [ ] Geländedaten und Vegetation prüfen.
 - [ ] Empfang mit Serienantennen messen; externe Antenne nur bei Bedarf beschaffen.
@@ -90,4 +165,4 @@ Ein vollständiges Linkbudget ist noch nicht möglich. Grundgleichung: P_RX = EI
 
 ## Quellen und Veröffentlichung
 
-Grundlage: drei vom Eigentümer bereitgestellte Google-Earth-Screenshots vom 05.12.2026 und eigene Freiraumberechnung. Keine externe Standortrecherche durchgeführt. Die Originalbilder enthalten Standortinformationen und Google-Earth-/Airbus-Bildmaterial. Vor Veröffentlichung in einem öffentlichen GitHub-Repository Standortdaten und Nutzungsrechte prüfen; gegebenenfalls nur privat ablegen oder durch freigegebene, anonymisierte Darstellungen ersetzen.
+Grundlage: drei vom Eigentümer bereitgestellte Google-Earth-Screenshots vom 05.12.2026 und eigene Freiraumberechnung. Ergänzt durch vier bereitgestellte CellMapper-Screenshots. Keine unabhängige externe Standortrecherche durchgeführt. Auch für die CellMapper-Abbildungen sind die Nutzungsrechte vor Veröffentlichung zu prüfen. Die Originalbilder enthalten Standortinformationen und Google-Earth-/Airbus-Bildmaterial. Vor Veröffentlichung in einem öffentlichen GitHub-Repository Standortdaten und Nutzungsrechte prüfen; gegebenenfalls nur privat ablegen oder durch freigegebene, anonymisierte Darstellungen ersetzen.

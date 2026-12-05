@@ -10,29 +10,43 @@ Sicherheit, Wartbarkeit und Verfügbarkeit sind gleichwertig. Die Infrastruktur 
 
 ```mermaid
 flowchart TD
-    NET((Internet))
-    NET --- SL[Starlink Terminal]
-    NET --- LTE[LTE / 5G Mobilfunk]
-    LTE --- ANT[Externe 4x4 MIMO Antenne]
-    ANT --- MODEM[GL-X3000 oder alternatives eSIM Modem]
-    SL -->|Ethernet / Bypass| GW
-    MODEM -->|Ethernet / IP Passthrough falls verfügbar| GW
-    subgraph B8[Gebäude 9 - Technikraum]
-        GW[x86 Linux Security Gateway]
-        GW --> CORE[Managed Core Switch]
-        CORE --> AP1[WLAN AP]
-        CORE --> SRV[Lokaler Server]
-        CORE --> OT1[Gebäudesteuerung]
-        UPS[USV] -. Stromversorgung .-> GW
-        UPS -. Stromversorgung .-> CORE
-        UPS -. Stromversorgung .-> SRV
+    NET(("Internet"));
+    NET --- NR["Telekom 5G NR SA"];
+    NET -.- SL["Starlink - optional"];
+
+    NR --- ANT["4x4 MIMO Antennen"];
+    ANT --- MODEM["GL-X3000"];
+
+    SIM1["Telekom Nano-SIM"] --- MODEM;
+    SIM2["Reserve Nano-SIM"] -.- MODEM;
+
+    MODEM -->|Ethernet| GW;
+    SL -.->|Ethernet / Bypass| GW;
+
+    subgraph B9 ["Gebäude 9 - Technikraum"]
+        GW["x86 Linux Security Gateway"];
+        GW --> CORE["Managed Core Switch"];
+        CORE --> AP1["WLAN AP"];
+        CORE --> SRV["Lokaler Server"];
+        CORE --> OT1["Gebäudesteuerung"];
+
+        UPS1["USV"];
+        UPS1 -.-> GW;
+        UPS1 -.-> CORE;
+        UPS1 -.-> SRV;
+        UPS1 -.-> MODEM;
     end
-    CORE -->|Glasfaser 802.1Q| SW2
-    subgraph B9[Gebäude 8 - Werkstatt] 
-        SW2[Managed Switch]
-        SW2 --> AP2[WLAN AP]
-        SW2 --> OT2[Gebäudesteuerung]
-        SW2 --> CAM[Kameras]
+
+    CORE -->|Glasfaser 802.1Q| SW2;
+
+    subgraph B8 ["Gebäude 8 - Werkstatt"]
+        SW2["Managed Switch"];
+        SW2 --> AP2["WLAN AP"];
+        SW2 --> OT2["Gebäudesteuerung"];
+        SW2 --> CAM["Kameras"];
+
+        UPS2["USV"];
+        UPS2 -.-> SW2;
     end
 ```
 

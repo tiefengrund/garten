@@ -17,7 +17,7 @@ flowchart TD
     ANT --- MODEM[GL-X3000 oder alternatives eSIM Modem]
     SL -->|Ethernet / Bypass| GW
     MODEM -->|Ethernet / IP Passthrough falls verfügbar| GW
-    subgraph B8[Gebäude 9 - Technikraum / Rumpelkammer]
+    subgraph B8[Gebäude 9 - Technikraum]
         GW[x86 Linux Security Gateway]
         GW --> CORE[Managed Core Switch]
         CORE --> AP1[WLAN AP]

@@ -17,7 +17,7 @@ flowchart TD
     ANT --- MODEM[GL-X3000 oder alternatives eSIM Modem]
     SL -->|Ethernet / Bypass| GW
     MODEM -->|Ethernet / IP Passthrough falls verfügbar| GW
-    subgraph B8[Gebäude 8 - Technikstandort vorgeschlagen]
+    subgraph B8[Gebäude 9 - Technikraum / Rumpelkammer]
         GW[x86 Linux Security Gateway]
         GW --> CORE[Managed Core Switch]
         CORE --> AP1[WLAN AP]
@@ -28,7 +28,7 @@ flowchart TD
         UPS -. Stromversorgung .-> SRV
     end
     CORE -->|Glasfaser 802.1Q| SW2
-    subgraph B9[Gebäude 9]
+    subgraph B9[Gebäude 8 - Werkstatt] 
         SW2[Managed Switch]
         SW2 --> AP2[WLAN AP]
         SW2 --> OT2[Gebäudesteuerung]
